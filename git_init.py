@@ -23,8 +23,8 @@ def check_no_commits() -> bool:
     ).returncode != 0
 
 
-def main() -> None:
-    """Prompt the user through init, remote setup, commit, and push."""
+def init_repo() -> None:
+    """Prompt the user through init."""
     if not confirm_process("Initialize a git repository?"):
         print("Nothing to do.")
         return
@@ -56,6 +56,9 @@ def main() -> None:
                 + probe.stderr.decode(errors="replace").strip()
             )
 
+
+def commit_contents() -> None:
+    """Add and commit the contents of the repo."""
     committed = False
 
     if confirm_process("Commit content?"):
@@ -74,7 +77,36 @@ def main() -> None:
     if has_remote and (committed or not check_no_commits()):
         git("push", "-u", "origin", "main")
 
-    print("Done!")
+
+def main() -> None:
+    choices = ["init", "commit", "exit"]
+
+    for i, action in enumerate(choices, start=1):
+        print(f"{i}. {action.capitalize()}")
+
+    while True:
+        choose_process = input("Choose action?: ").strip().lower()
+
+        if choose_process.isdecimal():
+            index = int(choose_process) - 1
+
+            if 0 <= index <= len(choices):
+                choose_process = choices[index]
+
+        if choose_process == "init":
+            init_repo()
+            commit_contents()
+            print("Initialized git repository")
+            break
+        elif choose_process == "commit":
+            commit_contents()
+            print("Commited to git repository")
+            break
+        elif choose_process == "exit":
+            print("Exited git_init.py")
+            break
+        else:
+            print(f"{commit_contents()} is not an available action. Try again.")
 
 
 if __name__ == "__main__":

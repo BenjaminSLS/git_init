@@ -6,6 +6,7 @@ An interactive Python wizard that bootstraps a git repo.
 
 - An existing repo
 - Python
+- Git
 
 ## Run it
 
