@@ -1,6 +1,6 @@
 # Git-Init
 
-An interactive Python wizard that bootstraps a git repo.
+An interactive Python wizard that bootstraps a git repo, allows them to update the initialized repo, and exit the program.
 
 ## Requirements
 
